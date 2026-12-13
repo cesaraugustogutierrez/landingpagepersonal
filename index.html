@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>César Gutiérrez | Software y Proyectos Web a Medida</title>
+  <meta
+    name="description"
+    content="César Gutiérrez — Ingeniería Industrial (10.º Semestre) y +20 años de experiencia creando software y aplicaciones web a medida. Tu MVP funcional en 30 a 60 días."
+  />
+  <meta name="author" content="César Gutiérrez" />
+  <meta name="theme-color" content="#0F172A" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cesargutierrez.app/" />
+  <meta property="og:title" content="César Gutiérrez | Software y Proyectos Web a Medida" />
+  <meta
+    property="og:description"
+    content="Transformo problemas operativos en herramientas digitales reales. Desarrollamos tu proyecto web o MVP en 30 a 60 días."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="canonical" href="https://cesargutierrez.app/" />
+
+  <!-- Tipografía moderna: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            electric: '#2563EB',
+            cyanaccent: '#06B6D4'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- =======================================================================
+       A. BARRA DE NAVEGACIÓN (STICKY HEADER)
+       ======================================================================= -->
+  <header
+    id="site-header"
+    class="site-header sticky top-0 z-50 border-b border-white/10 bg-[#0F172A]/90 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Logo / Nombre -->
+      <a href="#inicio" class="group flex items-center gap-3">
+        <span
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 font-display text-sm font-extrabold tracking-tight text-white shadow-lg shadow-blue-600/25 transition group-hover:scale-105"
+        >
+          CG
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-base font-bold tracking-tight text-white sm:text-lg">
+            César Gutiérrez
+          </span>
+          <span class="block text-[11px] font-medium tracking-wide text-slate-400">
+            cesargutierrez.app
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces rápidos (Desktop) -->
+      <nav aria-label="Navegación principal" class="hidden items-center gap-6 lg:flex">
+        <a href="#inicio" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          Inicio
+        </a>
+        <a href="#mi-historia" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          Mi Historia
+        </a>
+        <a href="#por-que-app-web" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          ¿Por qué una App Web?
+        </a>
+        <a href="#como-trabajo" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          Cómo Trabajo
+        </a>
+        <a href="#crowdfunding" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          Crowdfunding Estudiantil
+        </a>
+        <a href="#contacto" class="nav-link text-sm font-medium text-slate-300 hover:text-white">
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Botón CTA destacado + botón hamburguesa móvil -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contacto"
+          class="hidden items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 active:scale-[0.98] sm:inline-flex"
+        >
+          <span>Cotiza tu proyecto</span>
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+          class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 p-2 text-slate-200 transition hover:bg-white/10 lg:hidden"
+        >
+          <svg id="menu-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#0F172A] px-4 pb-5 pt-3 lg:hidden">
+      <nav aria-label="Navegación móvil" class="flex flex-col space-y-1">
+        <a href="#inicio" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Inicio</a>
+        <a href="#mi-historia" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Mi Historia</a>
+        <a href="#por-que-app-web" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">¿Por qué una App Web?</a>
+        <a href="#como-trabajo" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Cómo Trabajo</a>
+        <a href="#crowdfunding" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Crowdfunding Estudiantil</a>
+        <a href="#contacto" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-white">Contacto</a>
+        <a
+          href="#contacto"
+          class="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-blue-500"
+        >
+          Cotiza tu proyecto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         B. HERO SECTION (PORTADA PRINCIPAL)
+         ===================================================================== -->
+    <section id="inicio" class="bg-engineering-grid relative overflow-hidden py-16 text-white sm:py-20 lg:py-28">
+      <!-- Resplandores ambientales -->
+      <div aria-hidden="true" class="pointer-events-none absolute -left-32 -top-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <!-- Columna Izquierda: Propuesta de Valor -->
+        <div class="lg:col-span-7">
+          <div
+            class="reveal inline-flex items-center gap-2.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-cyan-300 sm:text-sm"
+          >
+            <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+            <span>Ingeniería Industrial (10.º Semestre) • +20 años de experiencia</span>
+          </div>
+
+          <h1
+            class="reveal reveal-delay-1 mt-6 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]"
+          >
+            Creamos tu software o proyecto web a medida,
+            <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+              diseñado exactamente para ti.
+            </span>
+          </h1>
+
+          <p class="reveal reveal-delay-2 mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg sm:leading-relaxed">
+            Transformo problemas operativos en herramientas digitales reales. Desarrollamos tu proyecto web o
+            <strong class="font-semibold text-white">MVP en 30 a 60 días</strong>.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="reveal reveal-delay-3 mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="#contacto"
+              class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-xl shadow-blue-600/30 transition hover:bg-blue-500 active:scale-[0.98]"
+            >
+              <span>Hablemos de tu proyecto</span>
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a
+              href="#como-trabajo"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-6 py-3.5 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white"
+            >
+              <span>Conoce cómo trabajo</span>
+            </a>
+          </div>
+
+          <!-- Indicadores clave de respaldo -->
+          <div class="reveal reveal-delay-4 mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8 sm:max-w-lg sm:gap-8">
+            <div>
+              <p class="font-display text-xl font-bold text-white sm:text-2xl">+20 años</p>
+              <p class="mt-0.5 text-xs text-slate-400 sm:text-sm">Creando soluciones</p>
+            </div>
+            <div>
+              <p class="font-display text-xl font-bold text-cyan-300 sm:text-2xl">30–60 días</p>
+              <p class="mt-0.5 text-xs text-slate-400 sm:text-sm">Entrega de MVP</p>
+            </div>
+            <div>
+              <p class="font-display text-xl font-bold text-white sm:text-2xl">100%</p>
+              <p class="mt-0.5 text-xs text-slate-400 sm:text-sm">Adaptado a tu proceso</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Contenedor estilizado para fotografía personal -->
+        <div class="reveal reveal-delay-2 lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Marco decorativo de fondo -->
+            <div
+              aria-hidden="true"
+              class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-600/40 via-cyan-400/20 to-transparent blur-md"
+            ></div>
+
+            <!-- Reemplazar con foto de César -->
+            <div
+              class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-slate-800/90 to-slate-900/95 p-3 shadow-2xl"
+            >
+              <div
+                class="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-600/80 bg-slate-900/80 text-center"
+              >
+                <!--
+                  Para colocar tu foto real:
+                  1. Guarda tu imagen como img/cesar-foto.jpg
+                  2. Descomenta la etiqueta <img> inferior y elimina el bloque placeholder.
+                -->
+                <!-- <img src="img/cesar-foto.jpg" alt="César Gutiérrez — Consultor en Ingeniería y Desarrollo Web" class="h-full w-full object-cover" /> -->
+
+                <div class="px-6">
+                  <div
+                    class="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-blue-500/40 bg-gradient-to-br from-blue-600/30 to-cyan-500/20 shadow-inner"
+                  >
+                    <svg class="h-12 w-12 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                  </div>
+                  <p class="font-display text-lg font-bold text-white">César Gutiérrez</p>
+                  <p class="mt-1 text-xs font-medium uppercase tracking-wider text-cyan-300">
+                    Espacio para fotografía personal
+                  </p>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-400">
+                    Ingeniería Industrial • Soluciones Web y Software a Medida
+                  </p>
+                </div>
+
+                <!-- Etiqueta flotante inferior -->
+                <div
+                  class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#0F172A]/90 px-4 py-3 backdrop-blur-md"
+                >
+                  <div class="text-left">
+                    <p class="text-xs font-semibold text-white">Enfoque Consultor + Tech</p>
+                    <p class="text-[11px] text-slate-400">Procesos claros, software útil</p>
+                  </div>
+                  <span
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-cyan-300"
+                  >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         C. ¿PARA QUIÉN ES ESTO? (SEGMENTOS)
+         ===================================================================== -->
+    <section id="para-quien" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700">
+            Soluciones por perfil
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+            ¿Para quién es esto?
+          </h2>
+          <p class="mt-4 text-base text-slate-600 sm:text-lg">
+            Cada etapa de negocio tiene retos distintos. Adaptamos la tecnología a tu realidad operativa y presupuesto.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 md:grid-cols-3">
+          <!-- Tarjeta 1: Emprendedores -->
+          <article
+            class="reveal reveal-delay-1 card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 shadow-sm hover:border-blue-300 hover:shadow-xl hover:shadow-slate-900/5"
+          >
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-xl font-bold text-[#0F172A]">Emprendedores</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Valida tu idea rápido con un MVP funcional en 30 a 60 días sin gastar una fortuna.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-5">
+              <a
+                href="#contacto"
+                data-select-client="Emprendedor"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
+              >
+                <span>Lanzar mi MVP</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: PyMEs -->
+          <article
+            class="reveal reveal-delay-2 card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 shadow-sm hover:border-blue-300 hover:shadow-xl hover:shadow-slate-900/5"
+          >
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-xl font-bold text-[#0F172A]">
+                Pequeñas y Medianas Empresas (PyMEs)
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Digitaliza tus procesos, elimina tareas manuales y toma el control de tu operación.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-5">
+              <a
+                href="#contacto"
+                data-select-client="PyME"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
+              >
+                <span>Digitalizar mi PyME</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Grandes Industrias -->
+          <article
+            class="reveal reveal-delay-3 card-hover flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-8 shadow-sm hover:border-blue-300 hover:shadow-xl hover:shadow-slate-900/5"
+          >
+            <div>
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-cyan-400">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+              </div>
+              <h3 class="mt-6 font-display text-xl font-bold text-[#0F172A]">Grandes Industrias</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Soluciones específicas, tableros de control y herramientas internas ajustadas a la complejidad de tu planta o negocio.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-100 pt-5">
+              <a
+                href="#contacto"
+                data-select-client="Gran Industria"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
+              >
+                <span>Solicitar diagnóstico</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         D. MI HISTORIA ("CÓMO COMENZÓ TODO")
+         ===================================================================== -->
+    <section id="mi-historia" class="bg-dots-subtle border-y border-slate-200/80 bg-slate-50 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <!-- Columna narrativa principal -->
+          <div class="reveal lg:col-span-7">
+            <span class="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-800">
+              Mi Historia
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+              Cómo comenzó todo
+            </h2>
+
+            <blockquote
+              class="mt-6 rounded-2xl border-l-4 border-blue-600 bg-white p-6 shadow-sm sm:p-8"
+            >
+              <p class="text-base leading-relaxed text-slate-700 sm:text-lg sm:leading-relaxed">
+                “Todo inició con mis propias necesidades personales. Me di cuenta de que podía darles solución creando aplicaciones web prácticas. Al ver que funcionaban tan bien para mí, pensé: si resuelven mis problemas, deben funcionar para los demás. Así comenzó todo. Pero como no todos somos iguales, esto es lo mejor: no te vendo una plantilla genérica,
+                <strong class="font-bold text-[#0F172A]">ajusto cada proyecto a tu medida. Son diseñados para ti</strong>.”
+              </p>
+              <footer class="mt-4 flex items-center gap-3">
+                <span class="h-px w-8 bg-blue-600"></span>
+                <span class="font-display text-sm font-bold text-[#0F172A]">César Gutiérrez</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Columna de pilares diferenciales -->
+          <div class="reveal reveal-delay-2 space-y-4 lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-bold text-[#0F172A]">Criterio de Ingeniería Industrial</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                    Primero optimizamos el flujo y eliminamos fricciones; luego lo llevamos a código limpio y efectivo.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500 text-white">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-bold text-[#0F172A]">Cero plantillas rígidas</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                    No te obligo a cambiar tu negocio para encajar en un software genérico; construimos exactamente lo que necesitas.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-cyan-300">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-bold text-[#0F172A]">+20 años resolviendo problemas</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                    Experiencia práctica traducida en herramientas estables, rápidas de adoptar y pensadas para el uso diario.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         E. ¿POR QUÉ NECESITAS UNA APP WEB?
+         ===================================================================== -->
+    <section id="por-que-app-web" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-block rounded-full bg-cyan-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-700">
+            Ventajas claras
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+            ¿Por qué necesitas una App Web?
+          </h2>
+          <p class="mt-4 text-base text-slate-600 sm:text-lg">
+            Sin tecnicismos innecesarios: estos son los 4 beneficios directos de tener tu herramienta propia en la nube.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
+          <!-- Beneficio 1 -->
+          <div class="reveal reveal-delay-1 card-hover rounded-2xl border border-slate-200 bg-slate-50/70 p-7 hover:bg-white hover:shadow-lg">
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A]">Accesible desde cualquier lugar</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Funciona en celular, tablet o computador sin descargas pesadas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 2 -->
+          <div class="reveal reveal-delay-2 card-hover rounded-2xl border border-slate-200 bg-slate-50/70 p-7 hover:bg-white hover:shadow-lg">
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500 text-white shadow-md shadow-cyan-500/20">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A]">Adiós al caos manual</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Centraliza datos, reduce errores humanos y ahorra horas de trabajo cada semana.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 3 -->
+          <div class="reveal reveal-delay-3 card-hover rounded-2xl border border-slate-200 bg-slate-50/70 p-7 hover:bg-white hover:shadow-lg">
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-cyan-300 shadow-md">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A]">Hecha a tu proceso (y no al revés)</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Se adapta a tu forma real de trabajar, combinando visión de Ingeniería Industrial con desarrollo ágil.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 4 -->
+          <div class="reveal reveal-delay-4 card-hover rounded-2xl border border-slate-200 bg-slate-50/70 p-7 hover:bg-white hover:shadow-lg">
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-[#0F172A]">Escalable y rápida</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Lanzas una primera versión funcional (MVP) en 30 a 60 días y crece contigo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         F. ¿CÓMO TRABAJO? (METODOLOGÍA EN 4 PASOS)
+         ===================================================================== -->
+    <section id="como-trabajo" class="border-t border-slate-200/80 bg-slate-50 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <span class="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-800">
+            Metodología probada
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+            ¿Cómo trabajo?
+          </h2>
+          <p class="mt-4 text-base text-slate-600 sm:text-lg">
+            Un proceso ordenado en 4 pasos para pasar de la idea o el cuello de botella a una solución en producción.
+          </p>
+        </div>
+
+        <div class="relative mt-14">
+          <!-- Línea conectora horizontal (solo desktop) -->
+          <div
+            aria-hidden="true"
+            class="absolute left-0 right-0 top-9 hidden h-0.5 bg-gradient-to-r from-blue-200 via-cyan-300 to-blue-200 lg:block"
+          ></div>
+
+          <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Paso 1 -->
+            <div class="reveal reveal-delay-1 relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <div class="mb-5 flex items-center justify-between">
+                <span
+                  class="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A] font-display text-sm font-extrabold text-cyan-300 ring-4 ring-slate-50"
+                >
+                  01
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paso 1</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#0F172A]">Diagnóstico</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                Entendemos tu necesidad real y detectamos los cuellos de botella.
+              </p>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="reveal reveal-delay-2 relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <div class="mb-5 flex items-center justify-between">
+                <span
+                  class="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 font-display text-sm font-extrabold text-white ring-4 ring-slate-50"
+                >
+                  02
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paso 2</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#0F172A]">Diseño a medida</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                Definimos la solución exacta, simple y enfocada en resultados.
+              </p>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="reveal reveal-delay-3 relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <div class="mb-5 flex items-center justify-between">
+                <span
+                  class="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500 font-display text-sm font-extrabold text-white ring-4 ring-slate-50"
+                >
+                  03
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paso 3</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#0F172A]">Desarrollo Ágil (30 a 60 días)</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                Construimos tu app web o MVP con entregas y pruebas constantes.
+              </p>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="reveal reveal-delay-4 relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <div class="mb-5 flex items-center justify-between">
+                <span
+                  class="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A] font-display text-sm font-extrabold text-white ring-4 ring-slate-50"
+                >
+                  04
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Paso 4</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#0F172A]">Lanzamiento y Acompañamiento</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                Ponemos en marcha tu herramienta y te aseguramos que funcione en el día a día.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         G. SECCIÓN ESPECIAL: CONDICIONES DEL SISTEMA DE CROWDFUNDING ESTUDIANTIL
+         ===================================================================== -->
+    <section id="crowdfunding" class="bg-engineering-grid relative overflow-hidden py-20 text-white sm:py-24">
+      <div aria-hidden="true" class="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-10 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado -->
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300"
+          >
+            Plataforma de Movilidad y Apoyo Académico
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Condiciones del Sistema de Crowdfunding Estudiantil
+          </h2>
+          <p class="mt-4 text-base text-slate-300 sm:text-lg">
+            Reglas claras y transparentes para los estudiantes que utilicen mi plataforma de crowdfunding.
+          </p>
+        </div>
+
+        <!-- Recuadro de Beneficio para el Aportante -->
+        <div
+          class="reveal reveal-delay-1 mx-auto mt-10 max-w-4xl rounded-2xl border border-cyan-400/30 bg-gradient-to-r from-blue-600/25 via-slate-800/80 to-cyan-500/20 p-6 backdrop-blur-sm sm:p-7"
+        >
+          <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-400/20 text-cyan-300">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-cyan-300">Beneficio para el aportante</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-100 sm:text-base">
+                Toda persona que realice un aporte a través del sistema ingresa automáticamente al
+                <strong class="font-semibold text-white">grupo exclusivo</strong> donde se compartirá contenido especial.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Título de condiciones -->
+        <div class="reveal mt-12 text-center">
+          <p class="font-display text-lg font-bold text-slate-200">
+            Condiciones de aporte para los estudiantes que usen el sistema:
+          </p>
+        </div>
+
+        <!-- 3 Tarjetas de porcentaje claras -->
+        <div class="mt-6 grid gap-6 md:grid-cols-3">
+          <!-- Nivel 1: 50% -->
+          <div
+            class="reveal reveal-delay-1 card-hover flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-800/75 p-7 backdrop-blur-sm hover:border-blue-400/50"
+          >
+            <div>
+              <span class="inline-block rounded-lg bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-300">
+                Nivel Base
+              </span>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">
+                Aporte general / Grupo exclusivo
+              </h3>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span class="font-display text-5xl font-extrabold tracking-tight text-cyan-300">50%</span>
+                <span class="text-sm font-medium text-slate-400">del recaudo</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                El estudiante debe aportar el <strong class="text-white">50%</strong> de ese recaudo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Nivel 2: 30% -->
+          <div
+            class="reveal reveal-delay-2 card-hover flex flex-col justify-between rounded-2xl border border-blue-500/40 bg-slate-800/90 p-7 shadow-xl shadow-blue-950/50 backdrop-blur-sm hover:border-cyan-400/60"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block rounded-lg bg-cyan-500/20 px-3 py-1 text-xs font-semibold text-cyan-300">
+                  Aporte $100.000
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">
+                Nivel Souvenir de Panamá ($100.000)
+              </h3>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span class="font-display text-5xl font-extrabold tracking-tight text-cyan-300">30%</span>
+                <span class="text-sm font-medium text-slate-400">del recaudo</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                El estudiante debe aportar el <strong class="text-white">30%</strong> del recaudo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Nivel 3: 20% -->
+          <div
+            class="reveal reveal-delay-3 card-hover flex flex-col justify-between rounded-2xl border border-cyan-400/50 bg-gradient-to-b from-slate-800/95 to-slate-900 p-7 shadow-xl shadow-cyan-950/30 backdrop-blur-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block rounded-lg bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  Aporte $300.000
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">
+                Nivel Café Geisha ($300.000)
+              </h3>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span class="font-display text-5xl font-extrabold tracking-tight text-emerald-300">20%</span>
+                <span class="text-sm font-medium text-slate-400">del recaudo</span>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                El estudiante debe aportar el <strong class="text-white">20%</strong> del recaudo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recuadro de Reglas y Nota de Transparencia -->
+        <div
+          class="reveal reveal-delay-2 mx-auto mt-10 max-w-4xl rounded-2xl border border-white/15 bg-slate-900/80 p-6 sm:p-8"
+        >
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 text-blue-300">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-display text-base font-bold text-white">Nota de transparencia y sostenibilidad</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+                  Estas condiciones permiten sostener, mantener y operar el sistema de crowdfunding estudiantil de manera justa y transparente para el beneficio de todos los participantes.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="#contacto"
+              data-select-client="Estudiante"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25 hover:text-white"
+            >
+              <span>Consultar como estudiante</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         H. LLAMADO A LA ACCIÓN FINAL (CTA) Y CONTACTO
+         ===================================================================== -->
+    <section id="contacto" class="bg-slate-50 py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <!-- Columna izquierda: Mensaje y WhatsApp directo -->
+          <div class="reveal lg:col-span-5">
+            <span class="inline-block rounded-full bg-blue-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-800">
+              Contacto directo
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
+              ¿Tienes un problema operativo o una idea en mente? Démosle solución.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600">
+              Cuéntame brevemente qué necesitas automatizar, construir o validar. Te responderé con una propuesta clara y sin rodeos.
+            </p>
+
+            <!-- Tarjeta de atención rápida por WhatsApp -->
+            <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Canal directo</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-[#0F172A]">¿Prefieres hablar por WhatsApp?</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Escríbeme directamente y revisamos tu proyecto o duda en minutos.
+              </p>
+              <a
+                data-whatsapp-link
+                data-whatsapp-msg="Hola César, vi tu página cesargutierrez.app y me gustaría conversar sobre un proyecto."
+                href="https://wa.me/573188741217"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98]"
+              >
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.4 1.3-1.95 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                </svg>
+                <span>Escribir por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Formulario simple conectado a Google Apps Script -->
+          <div class="reveal reveal-delay-2 lg:col-span-7">
+            <form
+              id="contact-form"
+              novalidate
+              class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-10"
+            >
+              <h3 class="font-display text-xl font-bold text-[#0F172A]">Envíame los detalles de tu proyecto</h3>
+              <p class="mt-1 text-sm text-slate-500">
+                Completa este formulario rápido y te contacto a la brevedad.
+              </p>
+
+              <!-- Campo honeypot oculto anti-spam -->
+              <div class="hidden" aria-hidden="true">
+                <label for="contact-website">Sitio web</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="mt-6 space-y-5">
+                <!-- Nombre -->
+                <div>
+                  <label for="contact-name" class="block text-sm font-semibold text-slate-700">
+                    Nombre completo <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="nombre"
+                    type="text"
+                    required
+                    placeholder="Ej. Laura Martínez"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                  />
+                </div>
+
+                <!-- Tipo de cliente + Canal de contacto -->
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="contact-client-type" class="block text-sm font-semibold text-slate-700">
+                      Tipo de cliente <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="contact-client-type"
+                      name="tipo_cliente"
+                      required
+                      class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                    >
+                      <option value="">Selecciona una opción</option>
+                      <option value="Emprendedor">Emprendedor</option>
+                      <option value="PyME">PyME</option>
+                      <option value="Gran Industria">Gran Industria</option>
+                      <option value="Estudiante">Estudiante</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="contact-channel" class="block text-sm font-semibold text-slate-700">
+                      WhatsApp o Correo <span class="text-xs font-normal text-slate-400">(opcional)</span>
+                    </label>
+                    <input
+                      id="contact-channel"
+                      name="contacto"
+                      type="text"
+                      placeholder="Ej. +57 300 000 0000 o correo@..."
+                      class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                    />
+                  </div>
+                </div>
+
+                <!-- Mensaje -->
+                <div>
+                  <label for="contact-message" class="block text-sm font-semibold text-slate-700">
+                    Mensaje <span class="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="mensaje"
+                    rows="4"
+                    required
+                    placeholder="Cuéntame qué problema quieres resolver, qué proceso buscas digitalizar o en qué etapa está tu idea..."
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+                  ></textarea>
+                </div>
+
+                <!-- Botón de envío -->
+                <button
+                  id="contact-submit"
+                  type="submit"
+                  class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-500 active:scale-[0.99]"
+                >
+                  <svg
+                    id="contact-submit-spinner"
+                    class="hidden h-5 w-5 animate-spin-fast text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    ></path>
+                  </svg>
+                  <span id="contact-submit-text">Enviar solicitud</span>
+                </button>
+              </div>
+
+              <!-- Contenedor de respuesta del formulario -->
+              <div id="contact-feedback" role="status" aria-live="polite" class="hidden"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER PROFESIONAL
+       ======================================================================= -->
+  <footer class="border-t border-white/10 bg-[#0F172A] py-12 text-slate-400">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <a href="#inicio" class="inline-flex items-center gap-2.5 text-white">
+            <span
+              class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 font-display text-xs font-extrabold text-white"
+            >
+              CG
+            </span>
+            <span class="font-display text-base font-bold">César Gutiérrez</span>
+          </a>
+          <p class="mt-2 max-w-md text-sm text-slate-400">
+            Ingeniería Industrial y desarrollo de software y aplicaciones web a medida en 30 a 60 días.
+          </p>
+        </div>
+
+        <nav aria-label="Enlaces del pie de página" class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href="#inicio" class="hover:text-white">Inicio</a>
+          <a href="#mi-historia" class="hover:text-white">Mi Historia</a>
+          <a href="#por-que-app-web" class="hover:text-white">¿Por qué una App Web?</a>
+          <a href="#como-trabajo" class="hover:text-white">Cómo Trabajo</a>
+          <a href="#crowdfunding" class="hover:text-white">Crowdfunding Estudiantil</a>
+          <a href="#contacto" class="hover:text-white">Contacto</a>
+        </nav>
+      </div>
+
+      <div
+        class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center"
+      >
+        <p>
+          &copy; <span id="footer-year">2026</span> <strong class="font-semibold text-slate-300">César Gutiérrez</strong>. Todos los derechos reservados.
+        </p>
+        <p>cesargutierrez.app</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
