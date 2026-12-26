@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirecTV Studio IR — Demo Interactivo | César Gutiérrez</title>
+  <meta
+    name="description"
+    content="Demo interactivo de DirecTV Studio IR: controla múltiples decodificadores de forma independiente y programa partidos y eventos automáticamente."
+  />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --border: #2e3d52;
+      --cyan: #00f2fe;
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #17253b 0%, var(--bg-dark) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Barra superior de navegación de regreso al portafolio */
+    .portfolio-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(17, 24, 39, 0.7);
+      transition: 0.2s;
+    }
+    .back-link:hover {
+      color: var(--text);
+      border-color: var(--cyan);
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #05101f;
+      background: linear-gradient(135deg, #38bdf8, var(--cyan));
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 242, 254, 0.22);
+      transition: 0.2s;
+    }
+    .cta-pill:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .header-bar {
+      width: 100%;
+      max-width: 1180px;
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .led-status {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 14px var(--emerald);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+    .brand span {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-family: monospace;
+    }
+
+    .clock-box {
+      font-family: 'Consolas', monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: #090d16;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-action:hover {
+      border-color: var(--cyan);
+    }
+    .btn-online {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--emerald);
+      color: #4ade80;
+      cursor: default;
+    }
+
+    .main-grid {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 244px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    /* =======================================================================
+       CHASIS REALISTA DIRECTV RC67 / UL21 (SILUETA SLIM 188px + BOTONES REDONDOS)
+       ======================================================================= */
+    .remote-wrapper {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      max-width: 280px;
+    }
+    .remote-mode-banner {
+      width: 100%;
+      text-align: center;
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--emerald);
+      color: #4ade80;
+    }
+
+    .rc67-body {
+      width: 188px;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 52%, #cbd5e1 100%);
+      border-radius: 38px 38px 48px 48px;
+      padding: 18px 14px 22px 14px;
+      box-shadow:
+        inset 0 2px 5px #ffffff,
+        inset 0 -8px 16px rgba(100, 116, 139, 0.45),
+        0 18px 35px rgba(0, 0, 0, 0.75);
+      border: 2px solid #cbd5e1;
+      color: #1e293b;
+      position: relative;
+    }
+    .rc-model-tag {
+      font-size: 0.5rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-left: 12px;
+      margin-bottom: 3px;
+    }
+
+    .r-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.22), inset 0 1px 1px #fff;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.52rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+    .r-btn:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+    .r-btn:active {
+      transform: scale(0.92);
+    }
+
+    .r-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0284c7;
+    }
+
+    .row-2col {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 9px;
+      align-items: center;
+    }
+    .pill-btn {
+      width: 44px;
+      height: 21px;
+      border-radius: 12px;
+      font-size: 0.56rem;
+    }
+    .led-ir-top {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #64748b;
+      transition: 0.12s;
+    }
+    .led-ir-top.flash {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .btn-circle-sm {
+      width: 28px;
+      height: 28px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      font-size: 0.42rem;
+      line-height: 1.02;
+      padding: 0;
+    }
+
+    .btn-red-dot {
+      width: 28px;
+      height: 28px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ef4444, #b91c1c);
+      border-color: #7f1d1d;
+    }
+
+    .row-3col {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .gml-btn {
+      flex: 1;
+      height: 20px;
+      border-radius: 10px;
+      font-size: 0.48rem;
+    }
+
+    .row-red-exit {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+    .row-back-info {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .dpad-zone {
+      position: relative;
+      width: 124px;
+      height: 112px;
+      margin: 0 auto 4px auto;
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      grid-template-rows: 1fr 44px 1fr;
+      align-items: center;
+      justify-items: center;
+    }
+    .dpad-up {
+      grid-column: 2;
+      grid-row: 1;
+      width: 54px;
+      height: 25px;
+      border-radius: 16px 16px 6px 6px;
+      font-size: 0.5rem;
+    }
+    .dpad-down {
+      grid-column: 2;
+      grid-row: 3;
+      width: 54px;
+      height: 25px;
+      border-radius: 6px 6px 16px 16px;
+      font-size: 0.5rem;
+    }
+    .dpad-left {
+      grid-column: 1;
+      grid-row: 2;
+      width: 26px;
+      height: 48px;
+      border-radius: 16px 6px 6px 16px;
+      font-size: 0.5rem;
+    }
+    .dpad-right {
+      grid-column: 3;
+      grid-row: 2;
+      width: 26px;
+      height: 48px;
+      border-radius: 6px 16px 16px 6px;
+      font-size: 0.5rem;
+    }
+    .dpad-select {
+      grid-column: 2;
+      grid-row: 2;
+      width: 40px;
+      height: 40px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #facc15, #eab308);
+      border: 1.5px solid #ca8a04;
+      color: #1e293b;
+      font-weight: 900;
+      font-size: 0.46rem;
+    }
+
+    .rockers-grid {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .rocker-pill {
+      background: linear-gradient(180deg, #f8fafc, #cbd5e1);
+      border: 1.5px solid #94a3b8;
+      border-radius: 20px;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px;
+      box-shadow: inset 0 1px 2px #fff, 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .rocker-half {
+      width: 100%;
+      height: 25px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      font-size: 0.68rem;
+      font-weight: 900;
+    }
+    .rocker-half::after {
+      display: none;
+    }
+    .rocker-label {
+      font-size: 0.44rem;
+      font-weight: 800;
+      color: #475569;
+      text-align: center;
+      line-height: 1.02;
+    }
+    .center-mute-prev {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .numpad-rc {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 7px;
+      column-gap: 6px;
+      justify-items: center;
+      padding: 0 2px;
+    }
+    .num-rc-btn {
+      width: 34px;
+      height: 34px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0;
+    }
+    .num-rc-btn small {
+      font-size: 0.36rem;
+      color: #64748b;
+      font-weight: 700;
+      margin-top: -2px;
+      text-transform: lowercase;
+    }
+    .num-rc-text {
+      font-size: 0.42rem !important;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    .dtv-logo-bottom {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      font-size: 0.68rem;
+      color: #0f172a;
+    }
+    .remote-tip {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.68rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* PANELES DERECHOS */
+    .right-station {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .card-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--cyan);
+    }
+
+    /* Monitor en vivo de los 5 decodificadores */
+    .deco-monitor-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) {
+      .deco-monitor-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .deco-screen {
+      background: linear-gradient(180deg, #0b1220 0%, #060911 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .deco-screen:hover {
+      border-color: rgba(0, 242, 254, 0.5);
+    }
+    .deco-screen.selected {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 242, 254, 0.18);
+      background: linear-gradient(180deg, rgba(0, 242, 254, 0.08) 0%, #070d18 100%);
+    }
+    .deco-screen.pulse {
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
+      border-color: var(--emerald);
+    }
+    .deco-screen.off {
+      opacity: 0.52;
+    }
+    .deco-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .deco-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+    .deco-screen.selected .deco-title {
+      color: var(--cyan);
+    }
+    .ir-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+    .deco-screen.off .ir-dot {
+      background: #ef4444;
+      box-shadow: none;
+    }
+    .deco-ch-num {
+      font-family: 'Consolas', monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .deco-ch-name {
+      font-size: 0.68rem;
+      color: #93c5fd;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deco-meta {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-family: monospace;
+      color: #64748b;
+    }
+
+    .emitter-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .emitter-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .em-btn {
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.74rem;
+      transition: 0.2s;
+    }
+    .em-btn small {
+      display: block;
+      font-size: 0.62rem;
+      font-family: monospace;
+      margin-top: 2px;
+      color: #64748b;
+    }
+    .em-btn.active {
+      background: rgba(0, 242, 254, 0.1);
+      border-color: var(--cyan);
+      color: var(--text);
+      box-shadow: 0 0 14px rgba(0, 242, 254, 0.18);
+    }
+    .em-btn.active small {
+      color: var(--cyan);
+    }
+
+    .quick-dial {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .input-dark {
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-family: monospace;
+      outline: none;
+    }
+    .input-dark:focus {
+      border-color: var(--cyan);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #05101f;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .schedule-form {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr 0.8fr 0.75fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 1080px) {
+      .schedule-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .schedule-table-wrap {
+      max-height: 205px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      background: #090d16;
+    }
+    th {
+      background: #131c2e;
+      color: var(--muted);
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+    }
+    td {
+      padding: 9px 10px;
+      border-top: 1px solid #1e293b;
+      font-family: monospace;
+    }
+    .badge-em {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--cyan);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .badge-wait {
+      color: var(--amber);
+    }
+    .badge-done {
+      color: var(--emerald);
+    }
+    .btn-run {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--emerald);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.66rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .btn-del {
+      background: transparent;
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.66rem;
+    }
+
+    .console-log {
+      background: #05080f;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      height: 108px;
+      overflow-y: auto;
+      font-family: 'Consolas', monospace;
+      font-size: 0.71rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+      user-select: text;
+    }
+    .c-green {
+      color: #4ade80;
+    }
+    .c-cyan {
+      color: var(--cyan);
+    }
+    .c-amber {
+      color: #f59e0b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de contexto del portafolio -->
+  <div class="portfolio-bar">
+    <a href="index.html#trabajos-implementados" class="back-link">
+      ← Volver a cesargutierrez.app
+    </a>
+    <span class="demo-pill">
+      🧪 MODO DEMO INTERACTIVO • Simulación segura (sin hardware conectado)
+    </span>
+    <a href="index.html#contacto" class="cta-pill">
+      ¿Quieres esta solución en tu negocio? Cotizar →
+    </a>
+  </div>
+
+  <header class="header-bar">
+    <div class="brand">
+      <div class="led-status"></div>
+      <div>
+        <h1>DIRECTV STUDIO IR // CONTROL MULTI-DECODIFICADOR</h1>
+        <span>SIMULADOR EN VIVO • 5 EMISORES IR INDEPENDIENTES + PROGRAMACIÓN AUTOMÁTICA</span>
+      </div>
+    </div>
+    <div class="clock-box" id="liveClock">--:--:--</div>
+    <div class="top-actions">
+      <button class="btn-action" type="button" onclick="ejecutarTestEmisores()">⚡ TEST 5 EMISORES</button>
+      <button class="btn-action btn-online" type="button">✓ SIMULADOR ACTIVO</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- CONTROL REMOTO DIRECTV RC67 / UL21 -->
+    <section class="remote-wrapper" aria-label="Control remoto digital DirecTV RC67">
+      <div id="modeBanner" class="remote-mode-banner">
+        ✓ CONTROL DIGITAL RC67 LISTO
+      </div>
+
+      <div class="rc67-body">
+        <div class="rc-model-tag">UL21</div>
+
+        <!-- ON / OFF -->
+        <div class="row-2col">
+          <button class="r-btn pill-btn" type="button" data-action="ON" onclick="clicBotonControl(this)">ON</button>
+          <div id="rcTopLed" class="led-ir-top"></div>
+          <button class="r-btn pill-btn" type="button" data-action="OFF" onclick="clicBotonControl(this)">OFF</button>
+        </div>
+
+        <!-- TV INPUT / ACTIVE -->
+        <div class="row-2col" style="padding: 0 14px; margin-bottom: 10px;">
+          <button class="r-btn btn-circle-sm" type="button" data-action="TV_INPUT" onclick="clicBotonControl(this)">TV<br>INPUT</button>
+          <button class="r-btn btn-circle-sm" type="button" data-action="ACTIVE" onclick="clicBotonControl(this)">ACTIVE</button>
+        </div>
+
+        <!-- GUIDE / MENU / LIST -->
+        <div class="row-3col">
+          <button class="r-btn gml-btn" type="button" data-action="GUIDE" onclick="clicBotonControl(this)">GUIDE</button>
+          <button class="r-btn gml-btn" type="button" data-action="MENU" onclick="clicBotonControl(this)">MENU</button>
+          <button class="r-btn gml-btn" type="button" data-action="LIST" onclick="clicBotonControl(this)">LIST</button>
+        </div>
+
+        <!-- ROJO / EXIT -->
+        <div class="row-red-exit">
+          <button class="r-btn btn-red-dot" type="button" data-action="RED" onclick="clicBotonControl(this)" title="Botón Rojo"></button>
+          <button class="r-btn btn-circle-sm" type="button" data-action="EXIT" onclick="clicBotonControl(this)">EXIT</button>
+        </div>
+
+        <!-- Cruceta D-PAD + SELECT -->
+        <div class="dpad-zone">
+          <button class="r-btn dpad-up" type="button" data-action="UP" onclick="clicBotonControl(this)">▲</button>
+          <button class="r-btn dpad-left" type="button" data-action="LEFT" onclick="clicBotonControl(this)">◀</button>
+          <button class="r-btn dpad-select" type="button" data-action="SELECT" onclick="clicBotonControl(this)">SELECT</button>
+          <button class="r-btn dpad-right" type="button" data-action="RIGHT" onclick="clicBotonControl(this)">▶</button>
+          <button class="r-btn dpad-down" type="button" data-action="DOWN" onclick="clicBotonControl(this)">▼</button>
+        </div>
+
+        <!-- BACK / INFO -->
+        <div class="row-back-info">
+          <button class="r-btn btn-circle-sm" type="button" data-action="BACK" onclick="clicBotonControl(this)">BACK</button>
+          <button class="r-btn btn-circle-sm" type="button" data-action="INFO" onclick="clicBotonControl(this)">INFO</button>
+        </div>
+
+        <!-- VOL / MUTE & PREV / CHAN -->
+        <div class="rockers-grid">
+          <div class="rocker-pill">
+            <button class="r-btn rocker-half" type="button" data-action="VOL_UP" onclick="clicBotonControl(this)">+</button>
+            <span class="rocker-label">VOL</span>
+            <button class="r-btn rocker-half" type="button" data-action="VOL_DOWN" onclick="clicBotonControl(this)">-</button>
+          </div>
+
+          <div class="center-mute-prev">
+            <button class="r-btn btn-circle-sm" type="button" data-action="MUTE" onclick="clicBotonControl(this)" title="Mute">🔇</button>
+            <button class="r-btn btn-circle-sm" type="button" data-action="PREV" onclick="clicBotonControl(this)">PREV</button>
+          </div>
+
+          <div class="rocker-pill">
+            <button class="r-btn rocker-half" type="button" data-action="CH_UP" onclick="clicBotonControl(this)">▲</button>
+            <span class="rocker-label">CHAN<br>PAGE</span>
+            <button class="r-btn rocker-half" type="button" data-action="CH_DOWN" onclick="clicBotonControl(this)">▼</button>
+          </div>
+        </div>
+
+        <!-- 1-9, DASH, 0, ENTER -->
+        <div class="numpad-rc">
+          <button class="r-btn num-rc-btn" type="button" data-action="1" onclick="clicBotonControl(this)">1</button>
+          <button class="r-btn num-rc-btn" type="button" data-action="2" onclick="clicBotonControl(this)">2<small>abc</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="3" onclick="clicBotonControl(this)">3<small>def</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="4" onclick="clicBotonControl(this)">4<small>ghi</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="5" onclick="clicBotonControl(this)">5<small>jkl</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="6" onclick="clicBotonControl(this)">6<small>mno</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="7" onclick="clicBotonControl(this)">7<small>pqrs</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="8" onclick="clicBotonControl(this)">8<small>tuv</small></button>
+          <button class="r-btn num-rc-btn" type="button" data-action="9" onclick="clicBotonControl(this)">9<small>wxyz</small></button>
+          <button class="r-btn num-rc-btn num-rc-text" type="button" data-action="DASH" onclick="clicBotonControl(this)">DASH</button>
+          <button class="r-btn num-rc-btn" type="button" data-action="0" onclick="clicBotonControl(this)">0<small>_</small></button>
+          <button class="r-btn num-rc-btn num-rc-text" type="button" data-action="ENTER" onclick="clicBotonControl(this)">ENTER</button>
+        </div>
+
+        <div class="dtv-logo-bottom">DIRECTV</div>
+      </div>
+
+      <p class="remote-tip">
+        Haz clic en cualquier botón o marca un canal (ej. <strong>1634 + ENTER</strong>) y observa cómo responde solo el decodificador seleccionado.
+      </p>
+    </section>
+
+    <!-- ESTACIÓN DERECHA -->
+    <section class="right-station">
+      <div class="card-panel">
+        <div class="card-header">
+          <h2>1. Monitor en Vivo &amp; Selección de Emisor IR Independiente</h2>
+          <span style="font-size:0.72rem; color:var(--emerald)">Sin interferencia entre decodificadores</span>
+        </div>
+
+        <!-- 5 Pantallas simuladas en tiempo real -->
+        <div class="deco-monitor-grid" id="decoMonitorGrid"></div>
+
+        <!-- Selector rápido de destino -->
+        <div class="emitter-bar">
+          <div class="em-btn active" data-em="1" onclick="seleccionarEmisor('1')">DECO 1<small>EMISOR #1</small></div>
+          <div class="em-btn" data-em="2" onclick="seleccionarEmisor('2')">DECO 2<small>EMISOR #2</small></div>
+          <div class="em-btn" data-em="3" onclick="seleccionarEmisor('3')">DECO 3<small>EMISOR #3</small></div>
+          <div class="em-btn" data-em="4" onclick="seleccionarEmisor('4')">DECO 4<small>EMISOR #4</small></div>
+          <div class="em-btn" data-em="5" onclick="seleccionarEmisor('5')">DECO 5<small>EMISOR #5</small></div>
+          <div class="em-btn" data-em="ALL" onclick="seleccionarEmisor('ALL')">TODOS<small>1 AL 5</small></div>
+        </div>
+
+        <div class="quick-dial">
+          <input type="text" id="inputCanalDirecto" class="input-dark" value="1634" placeholder="Canal" style="width:110px;" />
+          <button class="btn-primary" type="button" onclick="dispararCanalDirecto()">ENVIAR CANAL ↵</button>
+          <button class="btn-action" type="button" onclick="sintonizarRapido('1634')">Win+ 1634</button>
+          <button class="btn-action" type="button" onclick="sintonizarRapido('1633')">Win 1633</button>
+          <button class="btn-action" type="button" onclick="sintonizarRapido('1610')">DSports 1610</button>
+          <button class="btn-action" type="button" onclick="sintonizarRapido('1621')">ESPN 1621</button>
+          <button class="btn-action" type="button" onclick="sintonizarRapido('704')">Noticias 704</button>
+        </div>
+      </div>
+
+      <!-- PARRILLA HORARIA -->
+      <div class="card-panel">
+        <div class="card-header">
+          <h2>2. Parrilla de Programación Automatizada (Partidos y Eventos)</h2>
+          <span style="font-size:0.72rem; color:var(--emerald)">Disparo autónomo por fecha y hora exacta</span>
+        </div>
+
+        <div class="schedule-form">
+          <input type="text" id="schNombre" class="input-dark" placeholder="Ej. Partido Win+ HD" />
+          <input type="date" id="schFecha" class="input-dark" />
+          <input type="time" id="schHora" class="input-dark" step="1" value="20:00:00" />
+          <select id="schEmisor" class="input-dark">
+            <option value="1">Deco 1</option>
+            <option value="2">Deco 2</option>
+            <option value="3">Deco 3</option>
+            <option value="4">Deco 4</option>
+            <option value="5">Deco 5</option>
+            <option value="ALL">TODOS (1-5)</option>
+          </select>
+          <input type="text" id="schCanal" class="input-dark" value="1634" placeholder="Canal" />
+          <button class="btn-primary" type="button" onclick="agregarEventoParrilla()">+ PROGRAMAR</button>
+        </div>
+
+        <div class="schedule-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Hora Exacta</th>
+                <th>Destino</th>
+                <th>Canal</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaParrilla"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONSOLA DE TELEMETRÍA SIMULADA -->
+      <div class="card-panel" style="padding: 14px 20px;">
+        <div class="card-header" style="margin-bottom:8px; padding-bottom:6px;">
+          <h2>3. Consola de Actividad en Tiempo Real (Simulación)</h2>
+          <span style="font-size:0.7rem; cursor:pointer; color:var(--cyan)" onclick="document.getElementById('logBox').innerHTML=''">[LIMPIAR]</span>
+        </div>
+        <div id="logBox" class="console-log">
+          <div class="c-green">&gt; DirecTV Studio IR (Demo Interactivo) listo. Selecciona un decodificador y prueba el control digital o la parrilla de eventos.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  (function () {
+    'use strict';
+
+    // Catálogo referencial de canales para la simulación visual
+    const CATALOGO_CANALES = {
+      '1634': 'Win+ Fútbol HD',
+      '1633': 'Win Sports HD',
+      '1610': 'DSports HD',
+      '1612': 'DSports 2 HD',
+      '1621': 'ESPN HD',
+      '1622': 'ESPN 2 HD',
+      '704': 'CNN / Noticias',
+      '1132': 'Caracol HD',
+      '1130': 'RCN HD',
+      '1502': 'HBO HD'
+    };
+
+    const decos = {
+      '1': { on: true, ch: '1634', prevCh: '1610', vol: 24, mute: false, overlay: '' },
+      '2': { on: true, ch: '1621', prevCh: '1622', vol: 18, mute: false, overlay: '' },
+      '3': { on: true, ch: '1610', prevCh: '1633', vol: 20, mute: false, overlay: '' },
+      '4': { on: true, ch: '704',  prevCh: '1132', vol: 15, mute: true,  overlay: '' },
+      '5': { on: true, ch: '1132', prevCh: '1130', vol: 22, mute: false, overlay: '' }
+    };
+
+    let emisorActivo = '1';
+    let digitosBuffer = '';
+    let bufferTimer = null;
+
+    const hoyISO = new Date().toISOString().slice(0, 10);
+    document.getElementById('schFecha').value = hoyISO;
+
+    let parrillaEventos = [
+      { id: 1, nombre: 'Final Liga BetPlay (Win+ HD)', fecha: hoyISO, hora: '19:30:00', emisor: '1', canal: '1634', ejecutado: false },
+      { id: 2, nombre: 'Partido Champions League (ESPN)', fecha: hoyISO, hora: '14:00:00', emisor: '2', canal: '1621', ejecutado: true },
+      { id: 3, nombre: 'Noticiero Central (Todas las Salas)', fecha: hoyISO, hora: '21:00:00', emisor: 'ALL', canal: '1132', ejecutado: false }
+    ];
+
+    function nombreCanal(ch) {
+      return CATALOGO_CANALES[String(ch)] || `Canal ${ch}`;
+    }
+
+    function logConsola(texto, clase = '') {
+      const box = document.getElementById('logBox');
+      const div = document.createElement('div');
+      if (clase) div.className = clase;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${texto}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function obtenerDestinos(emisor) {
+      return emisor === 'ALL' ? ['1', '2', '3', '4', '5'] : [String(emisor)];
+    }
+
+    function destellarLedControl() {
+      const ledTop = document.getElementById('rcTopLed');
+      ledTop.classList.add('flash');
+      setTimeout(() => ledTop.classList.remove('flash'), 180);
+    }
+
+    function pulsarDeco(id) {
+      const card = document.querySelector(`.deco-screen[data-deco="${id}"]`);
+      if (!card) return;
+      card.classList.add('pulse');
+      setTimeout(() => card.classList.remove('pulse'), 380);
+    }
+
+    function renderizarDecos() {
+      const grid = document.getElementById('decoMonitorGrid');
+      grid.innerHTML = '';
+      ['1', '2', '3', '4', '5'].forEach((id) => {
+        const d = decos[id];
+        const isSelected = emisorActivo === 'ALL' || emisorActivo === id;
+        const div = document.createElement('div');
+        div.className = `deco-screen${isSelected ? ' selected' : ''}${d.on ? '' : ' off'}`;
+        div.setAttribute('data-deco', id);
+        div.onclick = () => window.seleccionarEmisor(id);
+        div.innerHTML = `
+          <div class="deco-top">
+            <span class="deco-title">DECO ${id}</span>
+            <span class="ir-dot" title="${d.on ? 'Encendido' : 'Apagado'}"></span>
+          </div>
+          <div class="deco-ch-num">${d.on ? 'CH ' + d.ch : 'APAGADO'}</div>
+          <div class="deco-ch-name">${d.on ? (d.overlay || nombreCanal(d.ch)) : 'Modo Standby'}</div>
+          <div class="deco-meta">
+            <span>${d.mute ? '🔇 MUTE' : '🔊 ' + d.vol}</span>
+            <span>EMISOR #${id}</span>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function sintonizarEn(emisor, canal) {
+      const limpio = String(canal).replace(/[^0-9]/g, '').slice(0, 4);
+      if (!limpio) return;
+      destellarLedControl();
+      const destinos = obtenerDestinos(emisor);
+      destinos.forEach((id) => {
+        const d = decos[id];
+        d.on = true;
+        if (d.ch !== limpio) d.prevCh = d.ch;
+        d.ch = limpio;
+        d.overlay = '';
+      });
+      renderizarDecos();
+      destinos.forEach((id) => pulsarDeco(id));
+      const etiquetaDestino = emisor === 'ALL' ? 'TODOS (Decos 1-5)' : `Deco ${emisor}`;
+      logConsola(`IR -> ${etiquetaDestino}: Sintonizado CH ${limpio} (${nombreCanal(limpio)})`, 'c-cyan');
+    }
+
+    window.seleccionarEmisor = function (emisor) {
+      emisorActivo = emisor;
+      document.querySelectorAll('.em-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-em') === emisor);
+      });
+      renderizarDecos();
+      logConsola(`Emisor activo cambiado a: ${emisor === 'ALL' ? 'TODOS (1-5)' : 'DECO ' + emisor}`, '');
+    };
+
+    window.clicBotonControl = function (btnEl) {
+      const action = btnEl.getAttribute('data-action');
+      destellarLedControl();
+
+      // Marcación numérica en el control
+      if (/^[0-9]$/.test(action)) {
+        digitosBuffer = (digitosBuffer + action).slice(0, 4);
+        document.getElementById('inputCanalDirecto').value = digitosBuffer;
+        logConsola(`Marcando dígito [${action}] -> Buffer: ${digitosBuffer}`, '');
+        clearTimeout(bufferTimer);
+        if (digitosBuffer.length === 4) {
+          const ch = digitosBuffer;
+          digitosBuffer = '';
+          sintonizarEn(emisorActivo, ch);
+        } else {
+          bufferTimer = setTimeout(() => {
+            if (digitosBuffer) {
+              const ch = digitosBuffer;
+              digitosBuffer = '';
+              sintonizarEn(emisorActivo, ch);
+            }
+          }, 1600);
+        }
+        return;
+      }
+
+      if (action === 'ENTER' && digitosBuffer) {
+        clearTimeout(bufferTimer);
+        const ch = digitosBuffer;
+        digitosBuffer = '';
+        sintonizarEn(emisorActivo, ch);
+        return;
+      }
+
+      const destinos = obtenerDestinos(emisorActivo);
+      destinos.forEach((id) => {
+        const d = decos[id];
+        switch (action) {
+          case 'ON':
+            d.on = true;
+            d.overlay = '';
+            break;
+          case 'OFF':
+            d.on = false;
+            d.overlay = '';
+            break;
+          case 'VOL_UP':
+            if (d.on) { d.mute = false; d.vol = Math.min(100, d.vol + 2); }
+            break;
+          case 'VOL_DOWN':
+            if (d.on) { d.mute = false; d.vol = Math.max(0, d.vol - 2); }
+            break;
+          case 'MUTE':
+            if (d.on) d.mute = !d.mute;
+            break;
+          case 'CH_UP':
+            if (d.on) { d.prevCh = d.ch; d.ch = String(Number(d.ch) + 1); d.overlay = ''; }
+            break;
+          case 'CH_DOWN':
+            if (d.on) { d.prevCh = d.ch; d.ch = String(Math.max(100, Number(d.ch) - 1)); d.overlay = ''; }
+            break;
+          case 'PREV':
+            if (d.on) { const tmp = d.ch; d.ch = d.prevCh; d.prevCh = tmp; d.overlay = ''; }
+            break;
+          case 'GUIDE':
+            if (d.on) d.overlay = '📺 Guía de Programación';
+            break;
+          case 'MENU':
+            if (d.on) d.overlay = '⚙️ Menú Principal';
+            break;
+          case 'INFO':
+            if (d.on) d.overlay = `ℹ️ Info: ${nombreCanal(d.ch)}`;
+            break;
+          case 'EXIT':
+          case 'BACK':
+            if (d.on) d.overlay = '';
+            break;
+          default:
+            break;
+        }
+      });
+
+      renderizarDecos();
+      destinos.forEach((id) => pulsarDeco(id));
+      const etiquetaDestino = emisorActivo === 'ALL' ? 'TODOS (1-5)' : `Deco ${emisorActivo}`;
+      logConsola(`IR -> ${etiquetaDestino}: Comando [ ${action} ] ejecutado.`, 'c-cyan');
+    };
+
+    window.dispararCanalDirecto = function () {
+      const ch = document.getElementById('inputCanalDirecto').value.trim();
+      if (ch) sintonizarEn(emisorActivo, ch);
+    };
+
+    window.sintonizarRapido = function (canal) {
+      document.getElementById('inputCanalDirecto').value = canal;
+      sintonizarEn(emisorActivo, canal);
+    };
+
+    window.ejecutarTestEmisores = function () {
+      logConsola('Iniciando secuencia de prueba en los 5 emisores IR independientes...', 'c-amber');
+      ['1', '2', '3', '4', '5'].forEach((id, idx) => {
+        setTimeout(() => {
+          destellarLedControl();
+          pulsarDeco(id);
+          logConsola(`✓ Emisor #${id} (Deco ${id}) verificado OK.`, 'c-green');
+        }, idx * 260);
+      });
+    };
+
+    window.agregarEventoParrilla = function () {
+      const nombre = document.getElementById('schNombre').value.trim() || 'Evento Programado';
+      const fecha = document.getElementById('schFecha').value;
+      let hora = document.getElementById('schHora').value;
+      if (hora && hora.length === 5) hora += ':00';
+      const emisor = document.getElementById('schEmisor').value;
+      const canal = document.getElementById('schCanal').value.trim().replace(/[^0-9]/g, '');
+
+      if (!fecha || !hora || !canal) return;
+      parrillaEventos.unshift({ id: Date.now(), nombre, fecha, hora, emisor, canal, ejecutado: false });
+      document.getElementById('schNombre').value = '';
+      renderizarParrilla();
+      logConsola(`Programado: [${nombre}] -> ${fecha} ${hora} en ${emisor === 'ALL' ? 'TODOS' : 'Deco ' + emisor} (CH ${canal})`, 'c-green');
+    };
+
+    window.simularDisparoEvento = function (id) {
+      const ev = parrillaEventos.find((item) => item.id === id);
+      if (!ev) return;
+      ev.ejecutado = true;
+      renderizarParrilla();
+      logConsola(`⏰ EJECUCIÓN AUTOMÁTICA -> [${ev.nombre}] enviando CH ${ev.canal} a ${ev.emisor === 'ALL' ? 'TODOS' : 'Deco ' + ev.emisor}`, 'c-green');
+      sintonizarEn(ev.emisor, ev.canal);
+    };
+
+    window.eliminarEvento = function (id) {
+      parrillaEventos = parrillaEventos.filter((ev) => ev.id !== id);
+      renderizarParrilla();
+    };
+
+    function renderizarParrilla() {
+      const tbody = document.getElementById('tablaParrilla');
+      tbody.innerHTML = '';
+      if (parrillaEventos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted)">Sin eventos programados.</td></tr>';
+        return;
+      }
+      parrillaEventos.forEach((ev) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${ev.nombre}</strong></td>
+          <td>${ev.fecha}</td>
+          <td>${ev.hora}</td>
+          <td><span class="badge-em">${ev.emisor === 'ALL' ? 'TODOS (1-5)' : 'DECO #' + ev.emisor}</span></td>
+          <td><strong>${ev.canal}</strong></td>
+          <td class="${ev.ejecutado ? 'badge-done' : 'badge-wait'}">${ev.ejecutado ? '✓ ENVIADO' : '⏳ EN ESPERA'}</td>
+          <td>
+            <button class="btn-run" type="button" onclick="simularDisparoEvento(${ev.id})" title="Probar disparo ahora">▶ Probar</button>
+            <button class="btn-del" type="button" onclick="eliminarEvento(${ev.id})" title="Eliminar">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    setInterval(() => {
+      const ahora = new Date();
+      const hh = String(ahora.getHours()).padStart(2, '0');
+      const mm = String(ahora.getMinutes()).padStart(2, '0');
+      const ss = String(ahora.getSeconds()).padStart(2, '0');
+      const horaActual = `${hh}:${mm}:${ss}`;
+      const yyyy = ahora.getFullYear();
+      const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+      const dia = String(ahora.getDate()).padStart(2, '0');
+      const fechaActual = `${yyyy}-${mes}-${dia}`;
+
+      document.getElementById('liveClock').textContent = `${fechaActual} // ${horaActual}`;
+
+      let cambios = false;
+      parrillaEventos.forEach((ev) => {
+        if (!ev.ejecutado && ev.fecha === fechaActual && ev.hora === horaActual) {
+          ev.ejecutado = true;
+          cambios = true;
+          logConsola(`⏰ EJECUCIÓN AUTOMÁTICA -> [${ev.nombre}] enviando CH ${ev.canal} a ${ev.emisor === 'ALL' ? 'TODOS' : 'Deco ' + ev.emisor}`, 'c-green');
+          sintonizarEn(ev.emisor, ev.canal);
+        }
+      });
+      if (cambios) renderizarParrilla();
+    }, 1000);
+
+    renderizarDecos();
+    renderizarParrilla();
+  })();
+</script>
+</body>
+</html>
